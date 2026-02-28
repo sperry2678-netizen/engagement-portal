@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Engagement Portal</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="navbar-brand">
+      <div class="logo-icon">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <path d="M15 2L27 9V21L15 28L3 21V9L15 2Z" stroke="#39e96b" stroke-width="2" fill="rgba(57,233,107,0.08)"/>
+          <path d="M15 8L21 11.5V18.5L15 22L9 18.5V11.5L15 8Z" fill="#39e96b" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title" id="project-logo-name">ENGAGE</span>
+        <span class="logo-sub" id="project-logo-sub">Community Portal</span>
+      </div>
+    </div>
+
+    <nav class="navbar-nav">
+      <button class="nav-tab active" data-tab="map">
+        <span class="nav-tab-icon">⊕</span> MAP VIEW
+      </button>
+      <button class="nav-tab" data-tab="renders">
+        <span class="nav-tab-icon">◈</span> 3D RENDERS
+      </button>
+      <button class="nav-tab" data-tab="info">
+        <span class="nav-tab-icon">◉</span> PROJECT INFO
+      </button>
+    </nav>
+
+    <div class="navbar-actions">
+      <div class="consultation-badge" id="consultation-badge">
+        <span class="badge-dot"></span>
+        <span>CONSULTATION OPEN</span>
+      </div>
+      <a href="admin.html" class="btn-admin">ADMIN</a>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- MAP TAB -->
+    <div class="tab-panel active" id="tab-map">
+
+      <!-- Sidebar -->
+      <aside class="map-sidebar" id="map-sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">COMMENT PINS</span>
+          <button class="sidebar-close" id="sidebar-toggle" title="Hide panel">✕</button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">HOW TO PARTICIPATE</div>
+          <p class="sidebar-help">
+            Click <strong>+ ADD COMMENT</strong> then click a location on the map to place your pin.
+            Comments are reviewed before appearing publicly.
+          </p>
+          <button class="btn-primary" id="add-pin-btn">+ ADD COMMENT</button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">FILTER BY TYPE</div>
+          <div class="pin-filters">
+            <label class="filter-item">
+              <input type="checkbox" checked value="support">
+              <span class="dot" style="background:#39e96b"></span> Support
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" checked value="concern">
+              <span class="dot" style="background:#ff4d4d"></span> Concern
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" checked value="question">
+              <span class="dot" style="background:#f5a623"></span> Question
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" checked value="suggestion">
+              <span class="dot" style="background:#4d9fff"></span> Suggestion
+            </label>
+          </div>
+        </div>
+
+        <div class="sidebar-section sidebar-pins-section">
+          <div class="sidebar-label-row">
+            <span class="sidebar-label">APPROVED COMMENTS</span>
+            <span class="pin-count-badge" id="pin-count">0</span>
+          </div>
+          <div class="pin-list" id="pin-list">
+            <p class="no-pins-msg">No comments yet. Be the first to share your view.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Map -->
+      <div id="map"></div>
+
+      <!-- Sidebar reopen button -->
+      <button class="sidebar-open-btn" id="sidebar-open-btn">
+        ☰ COMMENTS
+      </button>
+    </div>
+
+    <!-- 3D RENDERS TAB -->
+    <div class="tab-panel" id="tab-renders">
+      <div class="content-scroll">
+        <div class="section-container">
+          <div class="section-header">
+            <div class="section-header-left">
+              <div class="section-eyebrow">VISUALISATION</div>
+              <h2 class="section-title">3D RENDERS</h2>
+            </div>
+            <p class="section-subtitle" id="renders-subtitle">
+              Visual representations of the proposed development
+            </p>
+          </div>
+          <div class="renders-gallery" id="renders-gallery">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                  <path d="M24 4L44 16V32L24 44L4 32V16L24 4Z" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+                </svg>
+              </div>
+              <p>3D renders will be uploaded shortly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT INFO TAB -->
+    <div class="tab-panel" id="tab-info">
+      <div class="content-scroll">
+        <div class="section-container">
+          <div class="section-header">
+            <div class="section-header-left">
+              <div class="section-eyebrow">DEVELOPMENT APPLICATION</div>
+              <h2 class="section-title">PROJECT INFORMATION</h2>
+            </div>
+            <div class="da-ref" id="da-ref">DA Reference: —</div>
+          </div>
+
+          <!-- Key info grid -->
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="info-card-label">SITE ADDRESS</div>
+              <div class="info-card-value" id="info-address">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-label">APPLICATION TYPE</div>
+              <div class="info-card-value" id="info-type">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-label">CONSENT AUTHORITY</div>
+              <div class="info-card-value" id="info-authority">—</div>
+            </div>
+            <div class="info-card accent-card">
+              <div class="info-card-label">CONSULTATION CLOSES</div>
+              <div class="info-card-value" id="info-date">—</div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="info-content" id="info-content">
+            <p style="color:var(--text-dim)">Project information will appear here.</p>
+          </div>
+
+          <!-- Documents -->
+          <div class="info-docs" id="info-docs" style="display:none">
+            <div class="info-docs-title">PROJECT DOCUMENTS</div>
+            <div id="info-docs-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== PIN SUBMISSION MODAL ===== -->
+  <div class="modal-overlay" id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-title">ADD YOUR COMMENT</span>
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-location-note" id="modal-location-note">
+        <span class="modal-location-icon">📍</span>
+        <span id="modal-coords">Pin placed on map</span>
+      </div>
+      <form class="modal-form" id="pin-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pin-name">YOUR NAME <span class="req">*</span></label>
+            <input type="text" id="pin-name" placeholder="Full name" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="pin-email">EMAIL ADDRESS <span class="req">*</span></label>
+            <input type="email" id="pin-email" placeholder="your@email.com" required autocomplete="email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="pin-category">COMMENT TYPE <span class="req">*</span></label>
+          <select id="pin-category" required>
+            <option value="">Select a type...</option>
+            <option value="support">Support — I support this development</option>
+            <option value="concern">Concern — I have concerns about this development</option>
+            <option value="question">Question — I have a question about this development</option>
+            <option value="suggestion">Suggestion — I have a suggestion for this development</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pin-comment">YOUR COMMENT <span class="req">*</span></label>
+          <textarea id="pin-comment" rows="4"
+            placeholder="Share your thoughts about this development application..."
+            required maxlength="1000"></textarea>
+          <div class="char-count"><span id="char-count">0</span>/1000</div>
+        </div>
+        <div class="form-note">
+          Comments are reviewed before appearing on the map. Your email address will not be published.
+          By submitting you agree to your comment being displayed publicly on this portal.
+        </div>
+        <div class="form-error" id="form-error"></div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="cancel-pin">CANCEL</button>
+          <button type="submit" class="btn-primary" id="submit-pin">SUBMIT COMMENT</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast" role="status">
+    <span class="toast-icon">✓</span>
+    <span class="toast-msg">Comment submitted for review!</span>
+  </div>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous">&#10094;</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="3D Render">
+    <button class="lightbox-next" id="lightbox-next" aria-label="Next">&#10095;</button>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+  <!-- ===== CROSSHAIR CURSOR HINT ===== -->
+  <div class="map-hint" id="map-hint">Click on the map to place your pin</div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

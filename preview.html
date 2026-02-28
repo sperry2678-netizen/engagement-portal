@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engagement Portal — Preview</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .demo-banner {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(245,166,35,0.15);
+      border-bottom: 1px solid rgba(245,166,35,0.4);
+      color: #f5a623;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-align: center;
+      padding: 6px;
+      z-index: 9999;
+    }
+    .navbar { top: 29px; }
+    .main-content { top: calc(58px + 29px); }
+  </style>
+</head>
+<body>
+
+<div class="demo-banner">⚠ PREVIEW MODE — Map pins and admin panel require the Node.js server. See README.md to run locally.</div>
+
+<header class="navbar">
+  <div class="navbar-brand">
+    <div class="logo-icon">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <path d="M15 2L27 9V21L15 28L3 21V9L15 2Z" stroke="#39e96b" stroke-width="2" fill="rgba(57,233,107,0.08)"/>
+        <path d="M15 8L21 11.5V18.5L15 22L9 18.5V11.5L15 8Z" fill="#39e96b" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">DA 24/001</span>
+      <span class="logo-sub">Community Engagement Portal</span>
+    </div>
+  </div>
+  <nav class="navbar-nav">
+    <button class="nav-tab active" data-tab="map"><span class="nav-tab-icon">⊕</span> MAP VIEW</button>
+    <button class="nav-tab" data-tab="renders"><span class="nav-tab-icon">◈</span> 3D RENDERS</button>
+    <button class="nav-tab" data-tab="info"><span class="nav-tab-icon">◉</span> PROJECT INFO</button>
+  </nav>
+  <div class="navbar-actions">
+    <div class="consultation-badge"><span class="badge-dot"></span><span>CONSULTATION OPEN</span></div>
+    <a href="#" class="btn-admin">ADMIN</a>
+  </div>
+</header>
+
+<main class="main-content">
+
+  <!-- MAP TAB -->
+  <div class="tab-panel active" id="tab-map">
+    <aside class="map-sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">COMMENT PINS</span>
+        <button class="sidebar-close" id="sidebar-toggle">✕</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">HOW TO PARTICIPATE</div>
+        <p class="sidebar-help">Click <strong>+ ADD COMMENT</strong> then click a location on the map to place your pin. Comments are reviewed before appearing publicly.</p>
+        <button class="btn-primary" id="add-pin-btn">+ ADD COMMENT</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">FILTER BY TYPE</div>
+        <div class="pin-filters">
+          <label class="filter-item"><input type="checkbox" checked><span class="dot" style="background:#39e96b"></span> Support</label>
+          <label class="filter-item"><input type="checkbox" checked><span class="dot" style="background:#ff4d4d"></span> Concern</label>
+          <label class="filter-item"><input type="checkbox" checked><span class="dot" style="background:#f5a623"></span> Question</label>
+          <label class="filter-item"><input type="checkbox" checked><span class="dot" style="background:#4d9fff"></span> Suggestion</label>
+        </div>
+      </div>
+      <div class="sidebar-section sidebar-pins-section">
+        <div class="sidebar-label-row">
+          <span class="sidebar-label">APPROVED COMMENTS</span>
+          <span class="pin-count-badge">3</span>
+        </div>
+        <div class="pin-list">
+          <div class="pin-item support">
+            <div class="pin-item-header">
+              <div class="pin-item-name">Sarah Mitchell</div>
+              <div class="pin-item-category">Support</div>
+            </div>
+            <div class="pin-item-comment">This development will bring much needed housing to the area. I fully support the proposal.</div>
+          </div>
+          <div class="pin-item concern">
+            <div class="pin-item-header">
+              <div class="pin-item-name">James Okafor</div>
+              <div class="pin-item-category">Concern</div>
+            </div>
+            <div class="pin-item-comment">Concerned about increased traffic on Example Street during construction and after completion.</div>
+          </div>
+          <div class="pin-item suggestion">
+            <div class="pin-item-header">
+              <div class="pin-item-name">Priya Sharma</div>
+              <div class="pin-item-category">Suggestion</div>
+            </div>
+            <div class="pin-item-comment">Would be great to see more green space incorporated into the ground floor design.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div id="map">
+      <div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:14px;color:var(--text-muted)">
+        <div style="font-size:40px;opacity:0.2">⊕</div>
+        <div style="font-family:'Rajdhani',sans-serif;letter-spacing:2px;font-size:14px;color:var(--text-dim)">MAP REQUIRES MAPBOX TOKEN</div>
+        <div style="font-size:12px;max-width:320px;text-align:center;line-height:1.7;color:var(--text-dim)">
+          Add your free Mapbox token to <code style="color:var(--accent);background:var(--bg-card);padding:1px 6px;border-radius:3px">js/config.js</code>
+          to enable the interactive map. Get one free at
+          <a href="https://account.mapbox.com" target="_blank" style="color:var(--accent)">mapbox.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RENDERS TAB -->
+  <div class="tab-panel" id="tab-renders">
+    <div class="content-scroll">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-eyebrow">VISUALISATION</div>
+            <h2 class="section-title">3D RENDERS</h2>
+          </div>
+          <p class="section-subtitle">Visual representations of the proposed development</p>
+        </div>
+        <div class="renders-gallery">
+          <!-- Placeholder render cards -->
+          <div class="render-card" style="cursor:default">
+            <div style="height:210px;background:linear-gradient(135deg,#1a1d24 0%,#232730 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px">
+              <div style="font-size:32px;opacity:0.2">◈</div>
+              <div style="font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;color:var(--text-dim)">RENDER 01</div>
+            </div>
+            <div class="render-card-caption"><div class="render-card-num">RENDER 01</div>Northern Elevation</div>
+          </div>
+          <div class="render-card" style="cursor:default">
+            <div style="height:210px;background:linear-gradient(135deg,#1a2024 0%,#1d2430 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px">
+              <div style="font-size:32px;opacity:0.2">◈</div>
+              <div style="font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;color:var(--text-dim)">RENDER 02</div>
+            </div>
+            <div class="render-card-caption"><div class="render-card-num">RENDER 02</div>Street View — Example St</div>
+          </div>
+          <div class="render-card" style="cursor:default">
+            <div style="height:210px;background:linear-gradient(135deg,#1d1a24 0%,#242030 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px">
+              <div style="font-size:32px;opacity:0.2">◈</div>
+              <div style="font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;color:var(--text-dim)">RENDER 03</div>
+            </div>
+            <div class="render-card-caption"><div class="render-card-num">RENDER 03</div>Aerial Perspective</div>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:16px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--text-dim);line-height:1.6">
+          Place your render images in the <code style="color:var(--accent);background:var(--bg-sidebar);padding:1px 5px;border-radius:3px">renders/</code> folder
+          and add them to <code style="color:var(--accent);background:var(--bg-sidebar);padding:1px 5px;border-radius:3px">js/config.js</code> to display them here.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO TAB -->
+  <div class="tab-panel" id="tab-info">
+    <div class="content-scroll">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-eyebrow">DEVELOPMENT APPLICATION</div>
+            <h2 class="section-title">PROJECT INFORMATION</h2>
+          </div>
+          <div class="da-ref">DA Reference: DA/2024/001</div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-card-label">SITE ADDRESS</div>
+            <div class="info-card-value">123 Example Street<br>Sydney NSW 2000</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">APPLICATION TYPE</div>
+            <div class="info-card-value">Development Application</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">CONSENT AUTHORITY</div>
+            <div class="info-card-value">City of Sydney Council</div>
+          </div>
+          <div class="info-card accent-card">
+            <div class="info-card-label">CONSULTATION CLOSES</div>
+            <div class="info-card-value">30 April 2025</div>
+          </div>
+        </div>
+        <div class="info-content">
+          <h3>About This Proposal</h3>
+          <p>A development application has been lodged with Council for works at the above address. Full details of the application are available for inspection at Council's offices and via the links in the Project Documents section below.</p>
+          <h3>How to Have Your Say</h3>
+          <p>We want to hear from the community. Use the <strong>Map View</strong> tab to place a comment pin at the location most relevant to your feedback. Select a comment type and share your thoughts.</p>
+          <p>All submissions are reviewed before appearing publicly on this portal. Comments will also be considered as part of the formal assessment process.</p>
+          <h3>Key Dates</h3>
+          <ul>
+            <li>Application lodged: 1 February 2025</li>
+            <li>Public exhibition opens: 10 February 2025</li>
+            <li>Public exhibition closes: 30 April 2025</li>
+          </ul>
+        </div>
+        <div class="info-docs">
+          <div class="info-docs-title">PROJECT DOCUMENTS</div>
+          <a class="doc-link" href="#">
+            <span class="doc-link-icon">📄</span>
+            Development Application Plans
+            <span class="doc-link-meta">PDF</span>
+          </a>
+          <a class="doc-link" href="#">
+            <span class="doc-link-icon">📄</span>
+            Statement of Environmental Effects
+            <span class="doc-link-meta">PDF</span>
+          </a>
+          <a class="doc-link" href="#">
+            <span class="doc-link-icon">📄</span>
+            Traffic Impact Assessment
+            <span class="doc-link-meta">PDF</span>
+          </a>
+          <a class="doc-link" href="#">
+            <span class="doc-link-icon">🔗</span>
+            View on Council's ePlanning Portal
+            <span class="doc-link-meta">LINK</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Modal (demo) -->
+<div class="modal-overlay" id="pin-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">ADD YOUR COMMENT</span>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-location-note">
+      <span class="modal-location-icon">📍</span>
+      <span>-33.86880, 151.20930</span>
+    </div>
+    <form class="modal-form" onsubmit="return false">
+      <div class="form-row">
+        <div class="form-group">
+          <label>YOUR NAME <span class="req">*</span></label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>EMAIL ADDRESS <span class="req">*</span></label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>COMMENT TYPE <span class="req">*</span></label>
+        <select>
+          <option value="">Select a type...</option>
+          <option>Support — I support this development</option>
+          <option>Concern — I have concerns about this development</option>
+          <option>Question — I have a question about this development</option>
+          <option>Suggestion — I have a suggestion for this development</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>YOUR COMMENT <span class="req">*</span></label>
+        <textarea rows="4" placeholder="Share your thoughts about this development application..." maxlength="1000"></textarea>
+        <div class="char-count">0/1000</div>
+      </div>
+      <div class="form-note">Comments are reviewed before appearing on the map. Your email address will not be published.</div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="cancel-pin">CANCEL</button>
+        <button type="submit" class="btn-primary">SUBMIT COMMENT</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+  // Modal demo
+  document.getElementById('add-pin-btn').addEventListener('click', () => {
+    document.getElementById('pin-modal').classList.add('active');
+  });
+  document.getElementById('modal-close').addEventListener('click', () => {
+    document.getElementById('pin-modal').classList.remove('active');
+  });
+  document.getElementById('cancel-pin').addEventListener('click', () => {
+    document.getElementById('pin-modal').classList.remove('active');
+  });
+  document.getElementById('pin-modal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove('active');
+  });
+  // Sidebar toggle
+  document.getElementById('sidebar-toggle').addEventListener('click', () => {
+    document.querySelector('.map-sidebar').style.display = 'none';
+  });
+</script>
+</body>
+</html>
