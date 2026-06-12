@@ -11,10 +11,11 @@
 
 'use strict';
 
-const express = require('express');
-const fs      = require('fs');
-const path    = require('path');
-const crypto  = require('crypto');
+const express    = require('express');
+const fs         = require('fs');
+const path       = require('path');
+const crypto     = require('crypto');
+const nodemailer = require('nodemailer');
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
@@ -49,6 +50,57 @@ function writePins(pins) {
 function sanitise(str, maxLen = 500) {
   if (typeof str !== 'string') return '';
   return str.trim().slice(0, maxLen);
+}
+
+// ── EMAIL NOTIFICATIONS ───────────────────────────────────
+// New comment pins trigger an email to the engagement inbox.
+// Configure via env vars (notifications are skipped when SMTP_HOST is unset):
+//   NOTIFY_EMAIL  recipient            (default: engage@mecone.com.au)
+//   SMTP_HOST / SMTP_PORT / SMTP_SECURE / SMTP_USER / SMTP_PASS / SMTP_FROM
+//   PROJECT_NAME  used in the subject  (default: Community Portal)
+//   PUBLIC_URL    used for the moderation link in the email body
+const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || 'engage@mecone.com.au';
+const PROJECT_NAME = process.env.PROJECT_NAME || 'Community Portal';
+
+const mailer = process.env.SMTP_HOST
+  ? nodemailer.createTransport({
+      host:   process.env.SMTP_HOST,
+      port:   Number(process.env.SMTP_PORT || 587),
+      secure: process.env.SMTP_SECURE === 'true',
+      auth: process.env.SMTP_USER
+        ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+        : undefined,
+    })
+  : null;
+
+function notifyNewPin(pin) {
+  if (!mailer) {
+    console.log(`[notify] SMTP not configured — skipped email for pin ${pin.id}`);
+    return;
+  }
+  const adminUrl = process.env.PUBLIC_URL
+    ? `${process.env.PUBLIC_URL.replace(/\/+$/, '')}/admin.html`
+    : '(set PUBLIC_URL for a moderation link)';
+  mailer
+    .sendMail({
+      from: process.env.SMTP_FROM || `"${PROJECT_NAME}" <no-reply@mecone.com.au>`,
+      to: NOTIFY_EMAIL,
+      subject: `[${PROJECT_NAME}] New ${pin.category} comment pending moderation`,
+      text: [
+        `A new comment pin was submitted on the ${PROJECT_NAME} community portal.`,
+        '',
+        `Name:     ${pin.name}`,
+        `Email:    ${pin.email}`,
+        `Category: ${pin.category}`,
+        `Comment:  ${pin.comment}`,
+        `Location: ${pin.lat}, ${pin.lng}`,
+        `Time:     ${pin.createdAt}`,
+        '',
+        `Moderate (approve/reject): ${adminUrl}`,
+      ].join('\n'),
+    })
+    .then(() => console.log(`[notify] emailed ${NOTIFY_EMAIL} for pin ${pin.id}`))
+    .catch((err) => console.error(`[notify] email failed: ${err.message}`));
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -104,6 +156,8 @@ app.post('/api/pins', (req, res) => {
   const pins = readPins();
   pins.push(pin);
   writePins(pins);
+
+  notifyNewPin(pin);   // fire-and-forget — never blocks the response
 
   res.status(201).json({ success: true, id: pin.id });
 });

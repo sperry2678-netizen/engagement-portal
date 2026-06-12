@@ -34,6 +34,16 @@ export ADMIN_PASSWORD="YourStrongPassword123"
 # Or create a .env file (if using a process manager like PM2):
 ADMIN_PASSWORD=YourStrongPassword123
 PORT=3000
+
+# Email notifications for new comment pins (skipped if SMTP_HOST unset)
+NOTIFY_EMAIL=engage@mecone.com.au
+PROJECT_NAME=Beverley Park Seniors Housing
+PUBLIC_URL=https://your-portal-instance.example.com
+SMTP_HOST=smtp.office365.com
+SMTP_PORT=587
+SMTP_USER=no-reply@mecone.com.au
+SMTP_PASS=app-password
+SMTP_FROM="Community Portal <no-reply@mecone.com.au>"
 ```
 
 > ⚠️ Never leave the default password `changeme` in production.
