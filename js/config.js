@@ -1,33 +1,26 @@
 /**
- * PROJECT CONFIGURATION
- * =====================
- * Copy this file for each new development project and update the values below.
- * This is the only file you need to edit per project (plus uploading renders).
+ * COMMUNITY ENGAGEMENT PORTAL — PROJECT CONFIGURATION
+ * ===================================================
+ * Beverley Park Seniors Living — 119–123 Rocky Point Road, Beverley Park
+ * This is the only file to edit per project (plus uploading renders).
  */
 
 const PROJECT_CONFIG = {
 
   // ── IDENTITY ─────────────────────────────────────────────
-  // Short name shown in navbar logo (keep it brief, e.g. "DA 24/001")
-  projectName: "ENGAGE",
-
-  // Full name shown in browser tab and descriptions
-  projectTitle: "Community Engagement Portal",
-
-  // Subtitle under logo (e.g. council name or project name)
-  projectSubtitle: "Community Portal",
+  projectName: "Beverley Park",
+  projectTitle: "Beverley Park Seniors Living — Community Engagement",
+  projectSubtitle: "Beverley Park Seniors Living",
 
 
   // ── APPLICATION DETAILS ───────────────────────────────────
-  projectAddress: "123 Example Street, Sydney NSW 2000",
-  daNumber: "DA/2024/001",
-  consentAuthority: "City of Sydney Council",
-  applicationType: "Development Application",
+  projectAddress: "119–123 Rocky Point Road, Beverley Park NSW 2217",
+  daNumber: "SSD (Industry-specific SEARs – Housing)",
+  consentAuthority: "NSW Department of Planning, Housing and Infrastructure (DPHI)",
+  applicationType: "State Significant Development Application (SSDA)",
 
   // Display date for the consultation period end
-  consultationEndDate: "30 April 2025",
-
-  // Set to false to hide the "CONSULTATION OPEN" badge in the navbar
+  consultationEndDate: "September–October 2026 (anticipated)",
   consultationOpen: true,
 
 
@@ -36,78 +29,75 @@ const PROJECT_CONFIG = {
   mapboxToken: "YOUR_MAPBOX_TOKEN_HERE",
 
   // Coordinates of the development site [longitude, latitude]
-  mapCenter: [151.2093, -33.8688],
-
-  // Zoom level (15–17 works well for a single DA site)
-  mapZoom: 16,
-
-  // Mapbox style — dark-v11 matches the MOSAIC aesthetic
+  mapCenter: [151.1235, -33.9745],
+  mapZoom: 17,
   mapStyle: "mapbox://styles/mapbox/dark-v11",
-
-  // Optional: highlight the site boundary on the map.
-  // Paste a GeoJSON Polygon/MultiPolygon here, or leave as null.
-  // Example:
-  // siteBoundary: {
-  //   type: "Feature",
-  //   geometry: {
-  //     type: "Polygon",
-  //     coordinates: [[[151.208, -33.869], [151.210, -33.869],
-  //                    [151.210, -33.870], [151.208, -33.870],
-  //                    [151.208, -33.869]]]
-  //   }
-  // },
   siteBoundary: null,
 
 
   // ── 3D RENDERS ────────────────────────────────────────────
-  // Add entries for each uploaded render image.
-  // Place images in the /renders/ folder and reference them here.
+  // Renders supplied by Jackson Teece (concept, June 2026).
   renders: [
-    // { url: "renders/render-north.jpg",  caption: "Northern Elevation" },
-    // { url: "renders/render-street.jpg", caption: "Street View — Example St" },
-    // { url: "renders/render-aerial.jpg", caption: "Aerial Perspective" },
+    { url: "renders/01-rocky-point-road-street-view.jpg", caption: "Rocky Point Road frontage — street view" },
+    { url: "renders/02-evening-street-view.jpg",          caption: "Rocky Point Road frontage at dusk" },
+    { url: "renders/03-corner-view.jpg",                  caption: "Corner view from the street" },
+    { url: "renders/04-main-entry-forecourt.jpg",         caption: "Main entry and landscaped forecourt" },
+    { url: "renders/05-entry-signage-detail.jpg",         caption: "Façade and entry signage detail" },
+    { url: "renders/06-upper-level-terraces.jpg",         caption: "Upper-level planted terraces" },
+    { url: "renders/07-planted-balconies-detail.jpg",     caption: "Planted balconies — detail" },
+    { url: "renders/08-site-location-aerial.jpg",         caption: "Site location, Beverley Park" },
   ],
 
 
   // ── PROJECT DESCRIPTION ───────────────────────────────────
-  // HTML is supported. This appears under Project Information.
   projectDescription: `
-    <h3>About This Proposal</h3>
+    <h3>About this proposal</h3>
     <p>
-      A development application has been lodged with Council for works at the above address.
-      Full details of the application are available for inspection at Council's offices and
-      via the links in the Project Documents section below.
+      Creative Vision is proposing a new seniors housing development at 119–123 Rocky Point
+      Road, Beverley Park, to be assessed as a State Significant Development Application (SSDA).
+      The proposal would deliver a five-storey seniors housing development comprising a
+      residential aged care facility of 48 beds across three levels and 14 independent living
+      units across two levels, together with a ground level of communal facilities, two
+      basement levels (one of car parking and one of supporting communal facilities), and new
+      landscaping. The three existing dwellings on the site would be demolished.
     </p>
 
-    <h3>How to Have Your Say</h3>
+    <h3>Why the State assesses this proposal</h3>
     <p>
-      We want to hear from the community. Use the <strong>Map View</strong> tab to place a
-      comment pin at the location most relevant to your feedback. Select a comment type and
-      share your thoughts.
-    </p>
-    <p>
-      All submissions are reviewed before appearing publicly on this portal. Comments will
-      also be considered as part of the formal assessment process.
+      The proposal qualifies as State Significant Development because it is seniors housing in
+      the Greater Sydney region with a development cost of more than $30 million and includes a
+      residential aged care facility component. It is assessed by the NSW Department of Planning,
+      Housing and Infrastructure (DPHI) rather than the local council. The proposal is
+      permissible in the R4 zone under the Housing SEPP and does not involve a rezoning.
     </p>
 
-    <h3>Key Dates</h3>
+    <h3>How to have your say</h3>
+    <p>
+      Mecone is managing community engagement on behalf of Creative Vision. Use the
+      <strong>Map View</strong> tab to drop a comment pin at the location most relevant to your
+      feedback, select a comment type, and share your thoughts. All submissions are reviewed
+      before appearing publicly and are considered as the design and assessment progress.
+    </p>
+    <p>
+      You can also contact the project team at any time at
+      <a href="mailto:engage@mecone.com.au">engage@mecone.com.au</a> or on 02 8667 8668.
+    </p>
+
+    <h3>Indicative timing</h3>
     <ul>
-      <li>Application lodged: [Date]</li>
-      <li>Public exhibition opens: [Date]</li>
-      <li>Public exhibition closes: [Date]</li>
+      <li>Early engagement: 2026</li>
+      <li>Lodgement of SSDA: August 2026</li>
+      <li>Public exhibition by DPHI: September–October 2026 (anticipated)</li>
     </ul>
   `,
 
 
   // ── PROJECT DOCUMENTS ─────────────────────────────────────
-  // Links to DA documents (e.g. hosted on council's ePlanning portal).
-  // Leave the array empty to hide the documents section.
   documents: [
-    // { label: "Development Application Plans",        url: "#", type: "PDF" },
-    // { label: "Statement of Environmental Effects",   url: "#", type: "PDF" },
-    // { label: "Traffic Impact Assessment",            url: "#", type: "PDF" },
-    // { label: "Architectural Design Statement",       url: "#", type: "PDF" },
-    // { label: "View Council's ePlanning Portal",      url: "#", type: "LINK" },
+    // { label: "Project Information Sheet",            url: "#", type: "PDF" },
+    // { label: "Environmental Impact Statement",       url: "#", type: "PDF" },
+    // { label: "Architectural Drawings",               url: "#", type: "PDF" },
+    // { label: "View on the NSW Major Projects portal", url: "#", type: "LINK" },
   ],
 
 };
